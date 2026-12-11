@@ -1,6 +1,6 @@
 // Service worker: aplicația merge și fără internet.
 // La fiecare modificare a fișierelor, crește numărul versiunii de mai jos.
-const CACHE = 'necesar-v1';
+const CACHE = 'necesar-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
