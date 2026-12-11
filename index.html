@@ -150,5 +150,5 @@ function waLabel(){const n=waNumber();$('wa').textContent=n?'Trimite pe WhatsApp
 $('waNr').oninput=()=>{try{localStorage.setItem(WKEY,$('waNr').value.trim())}catch(e){}waLabel()};
 waLabel();renderHist();
 renderItems();update();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}
 </script></html>
