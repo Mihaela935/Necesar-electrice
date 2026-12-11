@@ -174,7 +174,8 @@ function guide(){
  if(inapp&&ios)return '<p><b>Ești în WhatsApp.</b> Aplicația se instalează din Safari.</p>'+steps(['Apasă '+share+' sau „…” (jos sau sus, în dreapta)','Alege <b>Deschide în Safari</b>','În Safari, apasă din nou butonul verde <b>Instalează pe telefon</b>']);
  if(iosOther)return steps(['Apasă '+share+' (sus, lângă adresă)','Alege <b>Adaugă pe ecranul principal</b>','Apasă <b>Adaugă</b>. Iconița apare pe ecran.']);
  if(ios)return steps(['Apasă '+share+' <b>Distribuie</b> (jos; dacă nu-l vezi, apasă întâi „…”)','Derulează și alege '+plus+' <b>Adaugă pe ecranul principal</b>','Apasă <b>Adaugă</b> (sus, în dreapta). Iconița apare pe ecran.']);
- if(samsung)return steps(['Apasă <span class="ico">≡</span> (jos, în dreapta)','Alege <b>Adaugă pagina la</b>','Alege <b>Ecran de pornire</b>, apoi <b>Adaugă</b>']);
+ if(samsung)return steps(['Apasă <span class="ico">≡</span> (jos, în dreapta)','Alege <b>Adaugă pagina la</b>','Alege <b>Ecran de pornire</b>, apoi <b>Adaugă</b>'])+'<p>Sau deschide în Chrome și apasă acolo butonul verde:</p><button class="big" id="openChrome">Deschide în Chrome</button>';
+ if(android)return '<p><b>Cel mai simplu:</b> deschide aplicația în Chrome și apasă acolo din nou butonul verde.</p><button class="big" id="openChrome">Deschide în Chrome</button><p><b>Sau, direct în acest browser:</b></p>'+steps(['Apasă meniul <span class="ico">≡</span> (jos, în dreapta) sau <span class="ico">⋮</span> (sus, în dreapta)','Alege <b>Adaugă pagina la</b>, <b>Adaugă pe ecranul de pornire</b> sau <b>Instalează aplicația</b>','Dacă te întreabă unde, alege <b>Ecran de pornire</b>, apoi <b>Adaugă</b>']);
  return steps(['Apasă '+dots+' (sus, în dreapta)','Alege <b>Instalează aplicația</b> sau <b>Adaugă pe ecranul de pornire</b>','Apasă <b>Instalează</b>. Iconița apare pe ecran.']);
 }
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
